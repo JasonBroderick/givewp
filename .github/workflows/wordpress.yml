@@ -29,7 +29,7 @@ jobs:
         # still runs them on its pull requests, but a push there repeats checks givewp already ran.
         if: ${{ github.event_name != 'push' || github.repository == 'impress-org/givewp' }}
         # The type of runner that the job will run on
-        runs-on: blacksmith-4vcpu-ubuntu-2404
+        runs-on: ubuntu-24.04
 
         # The job reads the checkout and runs the test suite, nothing else.
         permissions:
@@ -164,7 +164,7 @@ jobs:
         # A push runs these checks only in givewp itself. A fork or other copy of the repository
         # still runs them on its pull requests, but a push there repeats checks givewp already ran.
         if: ${{ github.event_name != 'push' || github.repository == 'impress-org/givewp' }}
-        runs-on: blacksmith-4vcpu-ubuntu-2404
+        runs-on: ubuntu-24.04
 
         # A run takes a few minutes. The cap is for a database that stops answering, which would
         # otherwise hold the job, and a release waiting on it, for six hours.
