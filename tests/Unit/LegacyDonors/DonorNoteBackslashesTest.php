@@ -61,6 +61,11 @@ final class DonorNoteBackslashesTest extends TestCase
      */
     public function testSaveNoteHandlerKeepsBackslashes(): void
     {
+        if (defined('DOING_AJAX') && DOING_AJAX) {
+            // An earlier test in this process defined DOING_AJAX, and the handler would exit.
+            $this->markTestSkipped('DOING_AJAX is defined, so the handler would exit.');
+        }
+
         wp_set_current_user(self::factory()->user->create(['role' => 'administrator']));
         set_current_screen('dashboard');
         $donorId = Donor::factory()->create()->id;
