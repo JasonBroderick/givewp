@@ -1,0 +1,5 @@
+significance: patch
+type: fix
+entry: Resolved an issue where backslashes were removed from donor notes when
+  they were saved
+timestamp: 2026-12-16T22:00:00.000Z

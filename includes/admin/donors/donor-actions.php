@@ -199,6 +199,7 @@ add_action( 'give_edit-donor', 'give_edit_donor', 10, 1 );
  *
  * @param array $args The $_POST array being passed.
  *
+ * @since TBD Keep backslashes in the note.
  * @since 4.19.1 Escape output.
  * @since 1.0
  *
@@ -222,7 +223,8 @@ function give_donor_save_note( $args ) {
 		return false;
 	}
 
-	$donor_note = trim( give_clean( $args['donor_note'] ) );
+	// give_post_actions() has already unslashed $args; unslashing again would drop backslashes.
+	$donor_note = trim( sanitize_text_field( $args['donor_note'] ) );
 	$donor_id   = (int) $args['customer_id'];
 	$nonce      = $args['add_donor_note_nonce'];
 
@@ -263,7 +265,7 @@ function give_donor_save_note( $args ) {
 		?>
 		<div class="donor-note-wrapper dashboard-comment-wrap comment-item">
 			<span class="note-content-wrap">
-				<?php echo esc_html( stripslashes( $new_note ) ); ?>
+				<?php echo esc_html( $new_note ); ?>
 			</span>
 		</div>
 		<?php

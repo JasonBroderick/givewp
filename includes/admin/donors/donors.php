@@ -1043,6 +1043,7 @@ function give_donor_view( $donor ) {
 /**
  * View the notes of a donor.
  *
+ * @since TBD Show backslashes in donor notes.
  * @since 4.19.1 Escape output, including translated strings. Sanitize the page number.
  * @since 4.16.6 Escaped the donor name output in the donor notes header.
  * @since 4.6.0 Escape donor note
@@ -1098,7 +1099,7 @@ function give_donor_notes_view( $donor ) {
 				<?php foreach ( $donor_notes as $key => $note ) : ?>
 					<div class="donor-note-wrapper dashboard-comment-wrap comment-item">
 					<span class="note-content-wrap">
-						<?php echo esc_html( stripslashes( $note ) ); ?>
+						<?php echo esc_html( $note ); ?>
 					</span>
 					</div>
 				<?php endforeach; ?>

@@ -64,6 +64,8 @@ final class DonorNoteBackslashesTest extends TestCase
         wp_set_current_user(self::factory()->user->create(['role' => 'administrator']));
         set_current_screen('dashboard');
         $donorId = Donor::factory()->create()->id;
+        // Errors set by earlier tests stay in the session and would stop the handler.
+        give_clear_errors();
 
         $newNote = give_donor_save_note([
             'donor_note' => 'C:\\path\\file',
