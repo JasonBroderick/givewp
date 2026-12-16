@@ -969,6 +969,7 @@ class Give_Donor {
 	/**
 	 * Add a note for the donor.
 	 *
+	 * @since  TBD Keep backslashes in the note.
 	 * @since  1.0
 	 * @access public
 	 *
@@ -1010,7 +1011,8 @@ class Give_Donor {
 		} else {
 			$updated = Give()->comment->db->add(
 				[
-					'comment_content' => $note,
+					// Give_DB_Comments::add() unslashes the content, so slash it to keep backslashes.
+					'comment_content' => wp_slash( $note ),
 					'user_id'         => get_current_user_id(),
 					'comment_parent'  => $this->id,
 					'comment_type'    => 'donor',
